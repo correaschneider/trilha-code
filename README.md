@@ -19,12 +19,10 @@ You only need [uv](https://docs.astral.sh/uv/). It downloads Python for you on L
 
 ```bash
 # run without installing
-uvx --from git+https://github.com/correaschneider/trilha-code trilha-code extract
+uvx trilha-code extract
 # or install the command
-uv tool install git+https://github.com/correaschneider/trilha-code
+uv tool install trilha-code
 ```
-
-> trilha-code is not on PyPI yet, so a bare `uvx trilha-code` does not work for now.
 
 ## Usage
 
@@ -65,8 +63,8 @@ Excerpt of `symbols.md`:
 ## Using it with Claude Code
 
 - **Plugin or skill:** copy `plugin/skills/codebase/` into `.claude/skills/`, then run `/codebase`.
-- **CLAUDE.md:** add one line: *"Before exploring the source, read `docs/codebase/`. Run `uvx --from git+https://github.com/correaschneider/trilha-code trilha-code diff` to see what changed."*
-- **CI:** run `uvx --from git+https://github.com/correaschneider/trilha-code trilha-code check` so a PR fails when the map is stale.
+- **CLAUDE.md:** add one line: *"Before exploring the source, read `docs/codebase/`. Run `uvx trilha-code diff` to see what changed."*
+- **CI:** run `uvx trilha-code check` so a PR fails when the map is stale.
 
 ## Privacy
 
