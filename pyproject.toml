@@ -1,0 +1,15 @@
+[project]
+name = "codemapper"
+version = "0.0.1"
+description = "Deterministic, token-free CodeBase skeleton for AI coding agents (tree-sitter), enriched by Claude Code skills."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = ["tree-sitter>=0.23", "tree-sitter-language-pack>=2.2,<3"]
+
+[project.scripts]
+codemapper = "codemapper.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
