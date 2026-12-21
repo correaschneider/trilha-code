@@ -11,7 +11,7 @@ AI agents waste most of their budget re-reading a project to understand it. tril
 
 The result is a plain-text CodeBase you can review in a PR, diff, and keep in git.
 
-> Status: early skeleton (v0.0.1). Framework extractors for routes and entities, the graph view and the Obsidian export are on the roadmap.
+> Status: early skeleton (v0.0.2). Framework extractors for routes and entities, the graph view and the Obsidian export are on the roadmap.
 
 ## Install
 

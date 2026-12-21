@@ -1,6 +1,6 @@
 [project]
 name = "trilha-code"
-version = "0.0.1"
+version = "0.0.2"
 description = "Deterministic, token-free CodeBase skeleton for AI coding agents (tree-sitter), enriched by Claude Code skills."
 readme = "README.md"
 license = "MIT"
