@@ -1,4 +1,4 @@
-"""codemapper CLI.
+"""trilha-code CLI.
 
 Exit codes: 0 ok · 1 docs out of date (check) / changes found (diff) · 2 usage, I/O or grammar download error.
 """
@@ -59,7 +59,7 @@ def cmd_check(a) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(prog="codemapper")
+    ap = argparse.ArgumentParser(prog="trilha-code")
     ap.add_argument("--version", action="version", version=__version__)
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name, fn, hlp in [

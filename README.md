@@ -1,11 +1,11 @@
-# codemapper
+# trilha-code
 
 **A CodeBase map for AI coding agents, built by a script instead of by tokens.**
 
-AI agents waste most of their budget re-reading a project to understand it. codemapper splits that work in two:
+AI agents waste most of their budget re-reading a project to understand it. trilha-code splits that work in two:
 
-1. **`codemapper extract` (deterministic, no LLM).** It parses the source with [tree-sitter](https://tree-sitter.github.io/) and writes a reviewable Markdown skeleton to `docs/codebase/` (modules, symbols and imports), plus a machine index at `.codebase/index.json`. It is incremental by file hash and runs in seconds. It costs zero tokens.
-2. **The `codebase` skill for Claude Code.** The agent reads only the skeleton and the files that changed, then writes what needs understanding (architecture, conventions, decisions and gotchas) into `docs/codebase/architecture.md`. codemapper never overwrites that file.
+1. **`trilha-code extract` (deterministic, no LLM).** It parses the source with [tree-sitter](https://tree-sitter.github.io/) and writes a reviewable Markdown skeleton to `docs/codebase/` (modules, symbols and imports), plus a machine index at `.codebase/index.json`. It is incremental by file hash and runs in seconds. It costs zero tokens.
+2. **The `codebase` skill for Claude Code.** The agent reads only the skeleton and the files that changed, then writes what needs understanding (architecture, conventions, decisions and gotchas) into `docs/codebase/architecture.md`. trilha-code never overwrites that file.
 
 The result is a plain-text CodeBase you can review in a PR, diff, and keep in git.
 
@@ -17,19 +17,19 @@ You only need [uv](https://docs.astral.sh/uv/). It downloads Python for you on L
 
 ```bash
 # run without installing
-uvx --from git+https://github.com/correaschneider/codemapper codemapper extract
+uvx --from git+https://github.com/correaschneider/trilha-code trilha-code extract
 # or install the command
-uv tool install git+https://github.com/correaschneider/codemapper
+uv tool install git+https://github.com/correaschneider/trilha-code
 ```
 
-> codemapper is not on PyPI. The package named `codemapper` there is an unrelated project, so don't run a bare `uvx codemapper`.
+> trilha-code is not on PyPI yet, so a bare `uvx trilha-code` does not work for now.
 
 ## Usage
 
 ```bash
-codemapper extract [ROOT] [--out docs/codebase]   # build index + skeleton
-codemapper diff    [ROOT]                         # files changed since last extract
-codemapper check   [ROOT]                         # CI gate
+trilha-code extract [ROOT] [--out docs/codebase]   # build index + skeleton
+trilha-code diff    [ROOT]                         # files changed since last extract
+trilha-code check   [ROOT]                         # CI gate
 ```
 
 | Exit code | Meaning |
@@ -63,12 +63,12 @@ Excerpt of `symbols.md`:
 ## Using it with Claude Code
 
 - **Plugin or skill:** copy `plugin/skills/codebase/` into `.claude/skills/`, then run `/codebase`.
-- **CLAUDE.md:** add one line: *"Before exploring the source, read `docs/codebase/`. Run `uvx --from git+https://github.com/correaschneider/codemapper codemapper diff` to see what changed."*
-- **CI:** run `uvx --from git+https://github.com/correaschneider/codemapper codemapper check` so a PR fails when the map is stale.
+- **CLAUDE.md:** add one line: *"Before exploring the source, read `docs/codebase/`. Run `uvx --from git+https://github.com/correaschneider/trilha-code trilha-code diff` to see what changed."*
+- **CI:** run `uvx --from git+https://github.com/correaschneider/trilha-code trilha-code check` so a PR fails when the map is stale.
 
 ## Privacy
 
-codemapper sends no telemetry and never uploads your code. Its only network access is through tree-sitter-language-pack, which downloads each language's grammar from its GitHub releases on first use and caches it; after that, it works offline. It installs no global hooks and never edits your CLAUDE.md.
+trilha-code sends no telemetry and never uploads your code. Its only network access is through tree-sitter-language-pack, which downloads each language's grammar from its GitHub releases on first use and caches it; after that, it works offline. It installs no global hooks and never edits your CLAUDE.md.
 
 ## Supported languages
 
