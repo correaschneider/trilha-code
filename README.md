@@ -1,3 +1,5 @@
+<img src="https://raw.githubusercontent.com/correaschneider/trilha-code/main/assets/icon.png" alt="" width="96">
+
 # trilha-code
 
 **A CodeBase map for AI coding agents, built by a script instead of by tokens.**

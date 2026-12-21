@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="trilha-code">
+  <rect width="512" height="512" rx="112" fill="#263238"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M148 164 L64 256 L148 348" stroke="#90a4ae" stroke-width="38"/>
+    <path d="M364 164 L448 256 L364 348" stroke="#90a4ae" stroke-width="38"/>
+    <path d="M206 400 C206 310 306 330 306 256 C306 190 206 200 292 116" stroke="#ffffff" stroke-width="30"/>
+  </g>
+  <circle cx="206" cy="400" r="32" fill="#ffffff"/>
+  <circle cx="300" cy="108" r="42" fill="#ffffff"/>
+  <circle cx="300" cy="108" r="17" fill="#263238"/>
+</svg>
