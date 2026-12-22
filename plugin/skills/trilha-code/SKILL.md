@@ -1,5 +1,5 @@
 ---
-name: codebase
+name: trilha-code
 description: Refresh and enrich the project's CodeBase (docs/codebase/). Use before working in an unfamiliar repo or after big changes, instead of reading the whole source tree.
 ---
 

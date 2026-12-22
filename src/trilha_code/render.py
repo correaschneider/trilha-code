@@ -48,7 +48,7 @@ def render(index: dict) -> dict[str, str]:
 
 ARCH_STUB = """# Architecture
 
-<!-- human: written by the /codebase skill or by hand. trilha-code never overwrites this file. -->
+<!-- human: written by the /trilha-code skill or by hand. trilha-code never overwrites this file. -->
 
 ## Overview
 [?]

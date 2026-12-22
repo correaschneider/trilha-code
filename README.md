@@ -7,7 +7,7 @@
 AI agents waste most of their budget re-reading a project to understand it. trilha-code splits that work in two:
 
 1. **`trilha-code extract` (deterministic, no LLM).** It parses the source with [tree-sitter](https://tree-sitter.github.io/) and writes a reviewable Markdown skeleton to `docs/codebase/` (modules, symbols and imports), plus a machine index at `.codebase/index.json`. It is incremental by file hash and runs in seconds. It costs zero tokens.
-2. **The `codebase` skill for Claude Code.** The agent reads only the skeleton and the files that changed, then writes what needs understanding (architecture, conventions, decisions and gotchas) into `docs/codebase/architecture.md`. trilha-code never overwrites that file.
+2. **The `trilha-code` skill for Claude Code.** The agent reads only the skeleton and the files that changed, then writes what needs understanding (architecture, conventions, decisions and gotchas) into `docs/codebase/architecture.md`. trilha-code never overwrites that file.
 
 The result is a plain-text CodeBase you can review in a PR, diff, and keep in git.
 
@@ -62,7 +62,7 @@ Excerpt of `symbols.md`:
 
 ## Using it with Claude Code
 
-- **Plugin or skill:** copy `plugin/skills/codebase/` into `.claude/skills/`, then run `/codebase`.
+- **Plugin or skill:** copy `plugin/skills/trilha-code/` into `.claude/skills/`, then run `/trilha-code`.
 - **CLAUDE.md:** add one line: *"Before exploring the source, read `docs/codebase/`. Run `uvx trilha-code diff` to see what changed."*
 - **CI:** run `uvx trilha-code check` so a PR fails when the map is stale.
 
